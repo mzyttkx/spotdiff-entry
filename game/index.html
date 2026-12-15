@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>Twin Lanterns</h1>
+      <p class="tag">Spot the difference</p>
+    </div>
+    <div class="stats" role="status" aria-live="polite">
+      <div class="stat"><span class="label">Scene</span><strong id="scene-name">Harbor Dawn</strong></div>
+      <div class="stat big"><span class="label">Remaining</span><strong id="remaining">7</strong></div>
+      <div class="stat"><span class="label">Found</span><strong id="found">0 / 7</strong></div>
+      <div class="stat"><span class="label">Time</span><strong id="clock">0:00</strong></div>
+      <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+    </div>
+    <nav class="controls">
+      <button id="hint-btn" type="button">Hint <kbd>H</kbd></button>
+      <button id="restart-btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+    </nav>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-a" width="560" height="420" aria-label="Original picture. Click a difference."></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="divider" aria-hidden="true"><span id="divider-dot"></span></div>
+    <figure class="panel-wrap">
+      <canvas id="panel-b" width="560" height="420" aria-label="Altered picture. Click a difference."></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <div id="banner" hidden>
+      <h2 id="banner-title">Scene clear!</h2>
+      <p id="banner-text"></p>
+      <button id="banner-btn" type="button">Next scene</button>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div id="progress" aria-hidden="true"></div>
+    <p id="message">Click either picture where they differ. Wrong clicks cost 5 seconds. Arrow keys move the ring, Enter marks it.</p>
+    <ol id="scene-tabs"></ol>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
